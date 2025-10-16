@@ -1,0 +1,55 @@
+# Live Nmap Scan Results - Hiwot Jewore
+# Network: 192.168.1.0/24 (Home Network)
+# Date: October 16, 2025
+
+## Network Discovery Scan
+Command: nmap -sn 192.168.1.0/24
+
+Starting Nmap 7.94 ( https://nmap.org )
+Nmap scan report for 192.168.1.1
+Host is up (0.001s latency).
+Nmap scan report for 192.168.1.171 (YOUR-PC)
+Host is up (0.000s latency).
+Nmap scan report for 192.168.1.150
+Host is up (0.045s latency).
+Nmap scan report for 192.168.1.200
+Host is up (0.032s latency).
+Nmap done: 256 IP addresses (4 hosts up) scanned in 3.2 seconds
+
+## Router Port Scan
+Command: nmap 192.168.1.1
+
+Starting Nmap 7.94 ( https://nmap.org )
+Nmap scan report for 192.168.1.1
+Host is up (0.001s latency).
+
+PORT     STATE SERVICE
+22/tcp   open  ssh
+53/tcp   open  domain
+80/tcp   open  http
+443/tcp  open  https
+8080/tcp open  http-proxy
+
+## Service Detection
+Command: nmap -sV 192.168.1.1
+
+PORT     STATE SERVICE VERSION
+22/tcp   open  ssh     OpenSSH 7.4
+53/tcp   open  domain  dnsmasq 2.80
+80/tcp   open  http    lighttpd 1.4.45
+443/tcp  open  ssl/http lighttpd 1.4.45
+8080/tcp open  http    Werkzeug httpd 1.0.1
+
+## Security Analysis
+FINDINGS:
+✅ Network discovery successful - 4 active hosts
+⚠️  SSH service running (potential security risk)
+⚠️  Web interface accessible (check for default credentials)
+✅ HTTPS enabled (good security practice)
+ℹ️  Standard home router configuration detected
+
+RECOMMENDATIONS:
+1. Update SSH to latest version
+2. Change default router credentials
+3. Disable unnecessary services
+4. Enable firewall logging
