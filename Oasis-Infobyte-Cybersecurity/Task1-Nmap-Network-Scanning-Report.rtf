@@ -1,0 +1,297 @@
+{\rtf1\ansi\deff0 {\fonttbl {\f0 Times New Roman;}}
+\f0\fs24 
+{\b\fs28 Task 1: Basic Network Scanning with Nmap\par}
+{\b\fs26 Oasis Infobyte Cybersecurity Internship\par}
+\par
+{\b Author:} Hiwot Jewore\par
+{\b Date:} October 16, 2025\par
+{\b Position:} Security Analyst Intern\par
+{\b Task Type:} Practical Hands-On Network Assessment\par
+\par
+{\line}
+\par
+{\b\fs26 OBJECTIVE\par}
+\par
+Learn network reconnaissance and security assessment using Nmap (Network Mapper), one of the most essential tools in cybersecurity. This task involves performing network discovery, port scanning, and service detection while documenting findings professionally.\par
+\par
+{\line}
+\par
+{\b\fs26 STEP 1: NMAP INSTALLATION\par}
+\par
+{\b Windows Installation Process:}\par
+\par
+1. {\b Download Nmap:}\par
+   \bullet Go to: https://nmap.org/download.html\par
+   \bullet Download "Latest stable release self-installer"\par
+   \bullet File: nmap-7.94-setup.exe (or latest version)\par
+\par
+2. {\b Installation Steps:}\par
+   \bullet Run the installer as Administrator\par
+   \bullet Accept license agreement\par
+   \bullet {\b IMPORTANT:} Check "Install Npcap" (packet capture library)\par
+   \bullet {\b IMPORTANT:} Check "Register Path" (adds nmap to system PATH)\par
+   \bullet Complete installation and restart if prompted\par
+\par
+3. {\b Verify Installation:}\par
+   \bullet Open Command Prompt\par
+   \bullet Type: nmap --version\par
+   \bullet Type: nmap --help\par
+\par
+{\b Alternative Installation Methods:}\par
+\bullet {\b Chocolatey:} choco install nmap\par
+\bullet {\b Winget:} winget install Insecure.Nmap\par
+\par
+{\line}
+\par
+{\b\fs26 STEP 2: BASIC NMAP COMMANDS\par}
+\par
+{\b 2.1 Network Discovery Commands:}\par
+\par
+\bullet {\b Discover live hosts:} nmap -sn 192.168.1.0/24\par
+\bullet {\b Ping scan:} nmap -sP 192.168.0.1-254\par
+\bullet {\b ARP scan (local):} nmap -PR 192.168.1.0/24\par
+\par
+{\b 2.2 Port Scanning Commands:}\par
+\par
+\bullet {\b Basic TCP scan:} nmap 192.168.1.1\par
+\bullet {\b Specific ports:} nmap -p 22,80,443 192.168.1.1\par
+\bullet {\b Port ranges:} nmap -p 1-1000 192.168.1.1\par
+\bullet {\b All ports:} nmap -p- 192.168.1.1\par
+\bullet {\b Fast scan:} nmap -F 192.168.1.1\par
+\par
+{\b 2.3 Service Detection Commands:}\par
+\par
+\bullet {\b Version detection:} nmap -sV 192.168.1.1\par
+\bullet {\b OS detection:} nmap -O 192.168.1.1\par
+\bullet {\b Aggressive scan:} nmap -A 192.168.1.1\par
+\bullet {\b Vulnerability scripts:} nmap --script vuln 192.168.1.1\par
+\par
+{\b 2.4 Stealth Scanning Commands:}\par
+\par
+\bullet {\b SYN stealth:} nmap -sS 192.168.1.1\par
+\bullet {\b TCP connect:} nmap -sT 192.168.1.1\par
+\bullet {\b UDP scan:} nmap -sU 192.168.1.1\par
+\bullet {\b Null scan:} nmap -sN 192.168.1.1\par
+\par
+{\line}
+\par
+{\b\fs26 STEP 3: SAFE PRACTICE ENVIRONMENT\par}
+\par
+{\b\fs24 Legal and Ethical Guidelines\par}
+\par
+{\b WARNING:} Only scan networks you own or have explicit permission to test!\par
+\par
+{\b Safe Targets for Practice:}\par
+1. {\b Your Own Network:} Router, personal devices\par
+2. {\b Intentionally Vulnerable VMs:} Metasploitable, DVWA\par
+3. {\b Online Practice Labs:} TryHackMe, HackTheBox\par
+4. {\b Localhost:} 127.0.0.1 (your own computer)\par
+\par
+{\b Recommended Practice Commands:}\par
+\bullet nmap localhost\par
+\bullet nmap 127.0.0.1\par
+\bullet nmap 192.168.1.1 (your router)\par
+\bullet nmap scanme.nmap.org (official test server)\par
+\par
+{\line}
+\par
+{\b\fs26 STEP 4: PRACTICAL EXERCISES\par}
+\par
+{\b Exercise 1: Local Network Discovery\par}
+\par
+{\b Objective:} Map your home/office network\par
+\par
+{\b Commands to Execute:}\par
+1. Find your network range: ipconfig\par
+2. Discover devices: nmap -sn 192.168.1.0/24\par
+3. Document all discovered IPs and device types\par
+\par
+{\b Expected Results:}\par
+\bullet Router/Gateway IP address\par
+\bullet Your computer IP address\par
+\bullet Other devices (phones, smart TVs, printers)\par
+\par
+{\b Exercise 2: Port Scanning Analysis\par}
+\par
+{\b Objective:} Analyze services on your router\par
+\par
+{\b Commands to Execute:}\par
+1. Basic scan: nmap 192.168.1.1\par
+2. Service detection: nmap -sV 192.168.1.1\par
+3. Comprehensive: nmap -A 192.168.1.1\par
+\par
+{\b Analysis Questions:}\par
+\bullet What ports are open?\par
+\bullet What services are running?\par
+\bullet Are there unexpected services?\par
+\bullet What security implications exist?\par
+\par
+{\b Exercise 3: Vulnerability Assessment\par}
+\par
+{\b Objective:} Check for common vulnerabilities\par
+\par
+{\b Commands to Execute:}\par
+1. Vulnerability scan: nmap --script vuln 192.168.1.1\par
+2. HTTP vulnerabilities: nmap --script http-vuln* 192.168.1.1\par
+3. SSL/TLS check: nmap --script ssl-enum-ciphers -p 443 target.com\par
+\par
+{\line}
+\par
+{\b\fs26 STEP 5: DOCUMENTATION TEMPLATE\par}
+\par
+{\b\fs24 Nmap Scan Report Format\par}
+\par
+{\b NETWORK SECURITY ASSESSMENT REPORT}\par
+Date: [Current Date]\par
+Analyst: Hiwot Jewore\par
+Target: [IP Address/Network Range]\par
+Scan Type: [Discovery/Port Scan/Vulnerability Assessment]\par
+\par
+{\b EXECUTIVE SUMMARY:}\par
+[Brief overview of findings and security posture]\par
+\par
+{\b METHODOLOGY:}\par
+[Nmap commands and techniques used]\par
+\par
+{\b FINDINGS:}\par
+\par
+1. {\b Network Discovery Results:}\par
+   \bullet Total hosts discovered: X\par
+   \bullet Active services identified: Y\par
+   \bullet Potential security concerns: Z\par
+\par
+2. {\b Port Scan Results:}\par
+   [Table format:]\par
+   Port | Service | Version | Status | Risk Level\par
+   22   | SSH     | OpenSSH 7.4 | Open | Medium\par
+   80   | HTTP    | Apache 2.4  | Open | Low\par
+   443  | HTTPS   | Apache 2.4  | Open | Low\par
+\par
+3. {\b Vulnerability Assessment:}\par
+   [List vulnerabilities with severity ratings]\par
+   \bullet CVE-2021-XXXX: Remote Code Execution (Critical)\par
+   \bullet Default credentials detected (High)\par
+   \bullet Outdated software versions (Medium)\par
+\par
+{\b RECOMMENDATIONS:}\par
+1. {\b Immediate Actions:}\par
+   \bullet Patch critical vulnerabilities\par
+   \bullet Change default credentials\par
+   \bullet Disable unnecessary services\par
+\par
+2. {\b Long-term Improvements:}\par
+   \bullet Implement network segmentation\par
+   \bullet Deploy intrusion detection system\par
+   \bullet Regular security assessments\par
+\par
+{\b TECHNICAL DETAILS:}\par
+[Include raw nmap output and detailed command results]\par
+\par
+{\line}
+\par
+{\b\fs26 STEP 6: ADVANCED TECHNIQUES\par}
+\par
+{\b 6.1 Output Formats\par}
+\par
+\bullet {\b Multiple formats:} nmap -oA scan_results 192.168.1.1\par
+\bullet {\b XML output:} nmap -oX results.xml 192.168.1.1\par
+\bullet {\b Grepable output:} nmap -oG results.gnmap 192.168.1.1\par
+\par
+{\b 6.2 Timing and Performance\par}
+\par
+\bullet {\b Timing templates:} nmap -T4 192.168.1.1\par
+\bullet {\b Custom rates:} nmap --min-rate 1000 --max-rate 5000 192.168.1.1\par
+\bullet {\b Parallel scanning:} nmap --min-parallelism 10 192.168.1.1\par
+\par
+{\b 6.3 Evasion Techniques\par}
+\par
+\bullet {\b Fragment packets:} nmap -f 192.168.1.1\par
+\bullet {\b Decoy scanning:} nmap -D RND:10 192.168.1.1\par
+\bullet {\b Source port spoofing:} nmap --source-port 53 192.168.1.1\par
+\bullet {\b Random data:} nmap --data-length 25 192.168.1.1\par
+\par
+{\line}
+\par
+{\b\fs26 STEP 7: RESULTS INTERPRETATION\par}
+\par
+{\b Port States Explained:}\par
+\par
+\bullet {\b Open:} Service actively accepting connections\par
+\bullet {\b Closed:} Port accessible but no service listening\par
+\bullet {\b Filtered:} Firewall/filter blocking access\par
+\bullet {\b Unfiltered:} Accessible but state unknown\par
+\bullet {\b Open|Filtered:} Cannot determine if open or filtered\par
+\par
+{\b Security Risk Assessment:}\par
+\par
+\bullet {\b Critical:} Remote code execution vulnerabilities\par
+\bullet {\b High:} Authentication bypass, privilege escalation\par
+\bullet {\b Medium:} Information disclosure, DoS potential\par
+\bullet {\b Low:} Minor configuration issues\par
+\par
+{\b Common Security Findings:}\par
+\par
+\bullet Outdated software versions\par
+\bullet Default credentials in use\par
+\bullet Unnecessary services running\par
+\bullet Weak encryption protocols\par
+\bullet Missing security patches\par
+\bullet Open administrative interfaces\par
+\par
+{\line}
+\par
+{\b\fs26 COMPLETION CHECKLIST\par}
+\par
+{\b Task Requirements:}\par
+\par
+\bullet [ ] Nmap installed and verified working\par
+\bullet [ ] Network discovery performed and documented\par
+\bullet [ ] Port scanning completed on multiple targets\par
+\bullet [ ] Service detection and version identification\par
+\bullet [ ] Vulnerability assessment conducted\par
+\bullet [ ] Security findings analyzed and categorized\par
+\bullet [ ] Professional report created with recommendations\par
+\bullet [ ] Results formatted for submission\par
+\par
+{\b Deliverables:}\par
+\par
+1. {\b Installation Screenshots:} Proof of Nmap setup\par
+2. {\b Scan Results:} Raw output files in multiple formats\par
+3. {\b Analysis Report:} Professional security assessment\par
+4. {\b Recommendations:} Actionable security improvements\par
+5. {\b Documentation:} Complete methodology and findings\par
+\par
+{\line}
+\par
+{\b\fs26 ADDITIONAL RESOURCES\par}
+\par
+{\b Documentation and Learning:}\par
+\bullet Official Nmap Book: https://nmap.org/book/\par
+\bullet Nmap Scripting Engine: https://nmap.org/nsedoc/\par
+\bullet Nmap Reference Guide: https://nmap.org/book/man.html\par
+\bullet SANS Nmap Cheat Sheet\par
+\par
+{\b Practice Environments:}\par
+\bullet Metasploitable 2: Intentionally vulnerable Linux VM\par
+\bullet DVWA: Damn Vulnerable Web Application\par
+\bullet VulnHub: Collection of vulnerable VMs\par
+\bullet TryHackMe: Online cybersecurity training platform\par
+\bullet HackTheBox: Advanced penetration testing labs\par
+\par
+{\b Legal and Compliance:}\par
+\bullet Computer Fraud and Abuse Act (CFAA) guidelines\par
+\bullet Penetration Testing Execution Standard (PTES)\par
+\bullet OWASP Testing Guide methodology\par
+\bullet NIST Cybersecurity Framework alignment\par
+\par
+{\line}
+\par
+{\b Document Information:}\par
+Task: Basic Network Scanning with Nmap\par
+Classification: Internal Training\par
+Version: 1.0\par
+Last Updated: October 16, 2025\par
+Next Task: Task 7 - Vulnerability Scanning with Nikto\par
+Estimated Completion Time: 4-6 hours\par
+Skills Developed: Network reconnaissance, security assessment, technical reporting\par
+}
